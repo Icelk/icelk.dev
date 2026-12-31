@@ -1,5 +1,5 @@
 KvarnConfig (
-    import: ["../kvarn.org/kvarn.org.ron", "../other-hosts.ron", "./jellyfin.ron"],
+    import: ["../kvarn.org/kvarn.org.ron", "../other-hosts.ron", "./jellyfin.ron", "./immich.ron"],
     //  "../kvarn-upload/web/host.ron"
     extensions: {
         "base": [
@@ -73,7 +73,7 @@ KvarnConfig (
 
             ReverseProxy (
                 route: "/private-ical/",
-                connection: "tcp://localhost:5232",
+                connection: "tcp://10.0.0.9:5232",
                 timeout: 10,
                 options: [
                     AddHeader("x-script-name", "/private-ical"),
@@ -85,7 +85,10 @@ KvarnConfig (
             ),
             ReverseProxy (
                 route: "/budget/",
-                connection: "tcp://localhost:8089",
+                connection: "tcp://10.0.0.10:8089",
+                options: [
+                    DisableUrlRewrite,
+                ],
             ),
             Auth (
                 credentials: SpaceSepparatedAccoutPerLine("quizlet-learn.passwd"),

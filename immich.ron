@@ -1,0 +1,29 @@
+(
+    extensions: {
+        "immich": [
+            ReverseProxy (
+                route: "/",
+                connection: "tcp://10.0.0.2:2283",
+                timeout: 10,
+            ),
+        ]
+    },
+    hosts: [
+        Plain (
+            cert: "immich-cert.pem",
+            pk: "immich-pk.pem",
+            path: "/never",
+            extensions: ["base", "immich"],
+            name: Some("immich.icelk.dev"),
+            options: (
+                disable_server_cache: true,
+                limiter: AllowAll,
+            ),
+            addons: [
+                AutomaticCertificate (
+                    contact: "mailto:main@icelk.dev",
+                ),
+            ],
+        )
+    ],
+)
