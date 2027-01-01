@@ -1,6 +1,13 @@
 (
     extensions: {
         "immich": [
+            // Immich ships inline theme scripts + uses eval in its bundle; the
+            // default `default-src 'self'` CSP blocks both.
+            Csp ({
+                "/*": FromDefault ({
+                    script_src: [ Same, UnsafeInline, UnsafeEval ],
+                }),
+            }),
             ReverseProxy (
                 route: "/",
                 connection: "tcp://10.0.0.2:2283",
