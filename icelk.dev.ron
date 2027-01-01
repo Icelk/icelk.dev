@@ -30,6 +30,10 @@ KvarnConfig (
                     working_directory: "../ulogger/",
                 )
             ),
+            // AllDefaults sets `referrer-policy: no-referrer`, which makes OSM reject
+            // ulogger's map tiles ("No referer sent"). Send the origin instead; only
+            // the origin is leaked with strict-origin-when-cross-origin.
+            ReferrerOn (StartsWith("/ulogger/"), "strict-origin-when-cross-origin"),
             Csp ({
                 "/*": FromDefault ({ img_src: [ Uri ("https://kvarn.org") ] }),
                 "/index.html": Inherit ("/", { script_src: [ UnsafeInline ] }),
