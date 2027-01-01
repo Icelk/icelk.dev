@@ -191,6 +191,7 @@ KvarnConfig (
                 disable_client_cache: true,
                 disable_server_cache: true,
                 public_data_directory: ".",
+                folder_default: "",
             ),
             addons: [
                 AutomaticCertificate (
