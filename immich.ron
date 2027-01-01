@@ -6,6 +6,7 @@
             Csp ({
                 "/*": FromDefault ({
                     script_src: [ Same, UnsafeInline, UnsafeEval ],
+                    img_src: [ Same, UnsafeInline, UnsafeEval ],
                 }),
             }),
             ReverseProxy (
